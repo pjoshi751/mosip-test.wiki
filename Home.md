@@ -1,6 +1,6 @@
 # Overview 
 
-Pre-registration is the web channel of the MOSIP. This module enables a user to:
+Pre-registration is the web channel of the MOSIP. This module enables a user to
 
 * Book an appointment for one or many users for registration by choosing a suitable registration center and time slot
 * Enter demographic data & upload supporting documents
@@ -28,11 +28,11 @@ If the user is inactive for X minutes (X is configurable), the system notifies t
 ###  Provide demographic data 
 
 The user is provided with demographic form based on the [**ID Object Definition**](MOSIP-ID-Object-definition) for new pre-registration application, user fills demographic details (e.g., Full Name, Age/DOB, Gender, Residential status, Address, mobile number, email id, etc.). The system validates the fields entered, the system also checks for the mandatory fields. Additionally, the system validates for any blacklisted words entered (as configured by the Country)
-Once validated the **pre-registration id is generated** (pre-registration Request id) and the demographic details provided gets mapped to that PRID.
+Once validated a pre-registration request id (PRID) is generated and the demographic details provided gets mapped to that PRID.
 
 Note: Consent is sought from the user for every new application created in the system.
 
-### 2.2.2 Provide consent 
+### Provide consent 
 
 An user Logs in to the pre-registration system with mobile number or email id and then opts to create a new Application form. Before filling the form, the user is advised to provide their consent for storage and utilization of their personal information. The consent is sought from the user for every new application created in the system. On providing their consent, the system redirects the user to start the pre-registration Application (demographic details). The data as part of the consent form is rendered as setup by the admin.
 
@@ -42,29 +42,29 @@ In case of closure of the Consent Pop-up, the following scenarios may arise:
    * Scenario 1 Create new Application from Dashboard: On closure, the user will be redirected to Dashboard page.
    * Scenario 2 Add Applicant from Preview Page: On closure, the user will be redirected to Preview Page.
 
-### 2.2.3 Create multiple applications 
+### Create multiple applications 
 
 Once the demographic details are filled and the Documents are uploaded, if the user wishes to add an applicant, he/she can opt to select 'Add An Applicant' option on the preview page or 'Create New Application' option on the Dashboard. The system provides the user with demographic form based on the defined [ID Object Definition](MOSIP-ID-Object-definition) to fill. The system associates the pre-registration id to the new Application(s) created.
 
-### 2.2.4 Provide data in prreferred language 
+### Provide data in prreferred language 
 
 The user can select their language of preference, which is referred as Primary (from a list of 2 languages as set by Admin) from the Login screen, the other language from the list is considered as secondary. The user can then provide data in the preferred language (primary) as selected. The data in the right side of the demographic page will be Transliterated to secondary language. The labels in the right hand side will be translated to the Secondary language. The user can verify the transliterated data and edit if required. The data will subsequently be stored in the database along with the respective language codes.
 
 _Language Configuration_: 
 
 1. In the below listed scenarios, system will render an error message on the Login page and inhibit pre-registration, and hence, the language configurations should be appropriately setup by the administrator.
-- If Primary Language is set to a specific value and Secondary Language is marked as Null/not set by Admin, or
-- If Secondary Language is set to a specific value and Primary Language is marked as Null/not set by Admin, or
-- If both Primary and Secondary Language is marked as Null/not set by Admin
-(EG: Primary set to English and Secondary not set or vice-versa),  
+- If Primary Language is set to a specific value and Secondary Language is marked as null/not set by Admin, or
+- If Secondary Language is set to a specific value and Primary Language is marked as null/not set by Admin, or
+- If both Primary and Secondary Language is marked as null/not set by Admin
+(eg. Primary set to English and Secondary not set or vice-versa),  
 then system will render the stated Error Message: “The system has encountered a technical error. Administrator to setup the necessary language configuration(s).” The error message will not have an option to exit, hence not allow the user to proceed further. On page refresh, the system will render the error message again and hence, inhibit pre-registrations. 
 
-2. Considering a scenario, wherein if Primary language and Secondary language is configured to be the same, EG: English
+2. Considering a scenario, wherein if Primary language and Secondary language is configured to be the same, eg. English
 then:
 - The system will render the demographic page (with both left and right side for Primary and Secondary lnaguage) in the same language
 - Values entered on the left side (Primary Language) will not be transliterated but auto-copied on the right side
 - Values on the right side will remain un-editable
-- As part of the packet, system will send/store data in one language only, if language code is identified to be the same – EG: ENG (English)
+- As part of the packet, system will send/store data in one language only, if language code is identified to be the same – eg. ENG (English)
 
 Therefore, it is important for the administrator to setup the configurations appropriately.
 
@@ -73,10 +73,10 @@ The pre-registrations created will be associated with user id. The user can view
 
 |Status|Explanation|User Action|
 |------|-----|-----|
-|**Pending appointment**|Filled only demographic details|Upload documents and book an appointment|
+|Pending appointment|Filled only demographic details|Upload documents and book an appointment|
 |  |Filled demographic details and uploaded documents |Book an appointment|
-|**Booked**|  Filled demographic details, uploaded documents, and booked appointment|Visit the registration center on the appointment date and time|
-|**Expired**| Appointed date has passed|N/A
+|Booked|  Filled demographic details, uploaded documents, and booked appointment|Visit the registration center on the appointment date and time|
+|Expired| Appointed date has passed|N/A
 
 The applications are sorted and displayed by the order of creation of application. The first application created appears first, latest created/modified application appears at the end. If the user visits the Registration Centre and consumes the appointment, then the application will be removed from the list. If the appointment date has passed, the status changes to "Expired" and is retained on the dashboard for further rebooking/modification as required.
 
@@ -94,13 +94,12 @@ The user can discard the pre-registration by clicking on the Delete icon for the
 ### Document Categories and Applicable Document Types 
 1. When user provides their demographic data, the pre-registration system captures the data. 
 1. Based on the parameters (from Config file) for example - gender, age and residential status (Foreigner, National) from the demographic data, applicant types are determined. The pre-registration system then sends the id to the mapping.
-1. Based on the Applicant type, the Applicable Document categories are received from the Mapping. The pre-registration system then displays only applicable categories.
+1. Based on the Applicant type, the Applicable Document categories are received from the mapping. The pre-registration system then displays only applicable categories.
 1. The Document Category and type of documents in each category to be uploaded varies based on the applicant type. pre-registration system displays only those types to the applicant.
 1. Once the documents are uploaded by applicant the system performs virus scan to check the integrity of the document. Once the virus scan is done the document is encrypted and stored in the database
 
 
-### Referring to already Uploaded Documents
-
+### Referring to already uploaded documents
 * The POA (Proof of Address) document could be uploaded or can be referred to an already uploaded POA of an existing applicant
 * The user could select a particular applicant document to which he wants to refer 
 * When Pre-registering for a family  living at the same address  it is not required to upload same POA ,instead could refer to the document as uploaded by the first family member
@@ -108,30 +107,30 @@ The user can discard the pre-registration by clicking on the Delete icon for the
 
 ##  Booking an appointment
 ###  Choosing a registration center for appointment
-####  Recommended Centers based on Postal Code
+####  Recommended centers based on postal code 
 1. The system recommends registration centers based on the postal code(s) of all the applicants for whom the appointment is to be booked
-1. The search results have the following information about the registration center: Name, Address, Working Hours, Contact Person, Center Type, and Contact Number
+1. The search results have the following information about the registration center: name, address, working hours, contact person, center type, and contact number
 
-1. The first registration center as per the search criteria is shown to the user on Map by default
+1. The first registration center as per the search criteria is shown to the user on map by default
 
-####  Nearby centers based on User Geo-location 
-1. An user can  enable location services,  in the device/machine in order to select nearby centers
-1. The system checks for Lat-Long values of the user and  fetches all the registration centers within 2 KM Radius (configurable)
-1. The First registration center as per the search criteria is shown to the user on Map by default
+####  Nearby centers based on user geo-location 
+1. An user can  enable location services, in the device/machine in order to select nearby centers
+1. The system checks for Lat-Long values of the user and  fetches all the registration centers within 2 Km radius (configurable)
+1. The first registration center as per the search criteria is shown to the user on map by default
 
 #### Find a center 
 1. An user may opt to perform text search to find a center based on which the system displays the registration centers
 1. It is a contextual search where the user selects a search criteria and based on the selected search criteria enters relevant text. 
-1. The First registration center as per the search criteria is shown to the user on Map by default
+1. The first registration center as per the search criteria is shown to the user on map by default
 
-### 2.4.2 Get appointment for the Day [**[↑]**](#table-of-contents)
-1. An user logs in to the pre-registration system  and opts to Book appointment for pre-registration Application or Modify appointment
+### Get appointment for the day 
+1. An user logs in to the pre-registration system  and opts to book appointment for pre-registration Application or Modify appointment
 1. The system presents a  list of Centers to the user to select the required registration center 
 1. The Time selection with calendar days along with number of slots available per calendar day will be displayed 
-1. user can select any of the calendar day which he\she wishes to Book appointment.
+1. user can select any of the calendar day which he\she wishes to book appointment.
 1. Time slots of 15 minutes each are displayed.
-1. Each time slot with Available slots will be displayed.
-1. The user can select a slot and proceed to Book appointment or can go back to select another registration center
+1. Each time slot with available slots will be displayed.
+1. The user can select a slot and proceed to book appointment or can go back to select another registration center
 
 ### Choosing appointment slots
 
@@ -140,13 +139,13 @@ The user opts to view the available slots for a selected registration center.
 1. The system displays 7 calendar days (configurable) for the user to select a slot in the chosen center
 1. Calendar day\s which are  Holidays or non-working days for the selected registration center are greyed out or not shown to the user
 1. For a Selected registration center 8 hours (configurable) are considered as working hours
-1. An user can view time slots of 15 minutes (configurable) each for the selected calendar day and view Available slots for every time slot shown in the selected calendar day
+1. An user can view time slots of 15 minutes (configurable) each for the selected calendar day and view available slots for every time slot shown in the selected calendar day
 1. An applicant can further choose the preferred timeslot
 1. An user can confirm the appointment selection of the preferred/chosen time slot – Subsequently the timeslot(s) are locked
 
 ###  Cancel appointment 
 1. An user can opt to cancel selected appointment\s against application which is\are in Booked Status.
-1. In such case the system notifies the user about the successful cancellation (Subject to the Notification Configuration - Refer Sec. 2.5.2)
+1. In such case the system notifies the user about the successful cancellation 
 1. Following a successful appointment Cancellation the system unlocks the time slot of the registration center
 
 #### Auto-cancel appointment based on change in working days/holidays 
@@ -156,14 +155,14 @@ Additionally, in case of any change made by the administrator in terms of updati
 1. The system provides the user with the list of available appointment Slots
 1. An user can select any of the appointment Date available and any of the appointment Slot available
 1. The user has to select against which pre-registration id the appointment slot is being booked
-1. The system maps appointment slot with all the pre-registration ids, which are selected for appointment Booking
-1. If any pre-registration id does not have Booking mapped, the user is notified if he wants to continue without booking
+1. The system maps appointment slot with all the pre-registration ids, which are selected for appointment booking
+1. If any pre-registration id does not have booking mapped, the user is notified if he wants to continue without booking
 1. An user at this stage may opt to search registration center. In this case the appointment-booking (Time Slot selected) done is removed
-1. An user cannot  Re-book the appointment if the appointment Booking is less than 48 hours (configurable) from time of booking
+1. An user cannot  Re-book the appointment if the appointment booking is less than 48 hours (configurable) from time of booking
 
 
-## Appointment acknowledgement (PRID)
-1. An Acknowledgement is triggered after Successful completion of pre-registration (booking an appointment)
+## Appointment acknowledgement 
+1. An Acknowledgement is triggered after cuccessful completion of pre-registration (booking an appointment)
 1. The acknowledgement contains the following information: name, pre-registration id, age/DoB, mobile number, email id and registration center details, appointment date, appointment time)
 1. A QR code is generated based on the demographic details and the pre-registration ID. This QR code can be scanned at the registration center to fetch the details of the user provided during pre-registration process
 
